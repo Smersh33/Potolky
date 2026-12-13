@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/calc.css">
+    <title>Калькулятор рассчёта</title>
+</head>
+
+<body>
+    <section class="calculator">
+        <div class="h2">
+            <h1>Калькулятор натяжных потолков с установкой</h1>
+                <p class="calc-intro">
+                    Укажите размеры помещения, тип полотна, количество уровней и дополнительные работы — калькулятор
+                    покажет
+                    ориентировочную
+                    стоимость потолка под ключ.
+                </p>
+        </div>
+        <form id="sterchCalc">
+            <fieldset>
+                <legend>Размеры помещения</legend>
+                <div class="calc-grid">
+                    <div class="calc-field">
+                        <label for="roomLength">Длина, м</label>
+                        <input id="roomLength" type="number" name="roomLength" min="0.5" max="50" step="0.1" value="3"
+                            inputmode="decimal" required>
+                        <small>от 0.5 до 50 м</small>
+                    </div>
+                    <div class="calc-field">
+                        <label for="roomWidth">Ширина, м</label>
+                        <input id="roomWidth" type="number" name="roomWidth" min="0.5" max="50" step="0.1" value="3"
+                            inputmode="decimal" required>
+                        <small>от 0.5 до 50 м</small>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Полотно и конструкция</legend>
+                <div class="calc-field">
+                    <label for="canvasType">Тип полотна</label>
+                    <select name="canvasType" id="canvasType">
+                        <option value="economy" selected>Эконом — ПВХ, базовый белый</option>
+                        <option value="standart">Стандарт — ПВХ, текстуры и цвета</option>
+                        <option value="premium">Премиум — ПВХ, европейские бренды</option>
+                        <option value="fabric">Тканевые — на основе полиэстера</option>
+                    </select>
+                    <small>В расчёте используются среднерыночные цены за м² вместе с монтажом</small>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Количество уровней</legend>
+                <div class="calc-levels">
+                    <label>
+                        <input type="radio" name="levels" value="1" checked>
+                        <span>1 уровень</span>
+                        <small>базовая стоимость</small>
+                    </label>
+                    <label>
+                        <input type="radio" name="levels" value="2">
+                        <span>2 уровня</span>
+                        <small>в 1,6 раза дороже</small>
+                    </label>
+                    <label>
+                        <input type="radio" name="levels" value="3">
+                        <span>3 уровня</span>
+                        <small>в 2,2 раза дороже</small>
+                    </label>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Дополнительные работы</legend>
+                <div class="calc-grid-2">
+                    <div class="calc-field-1">
+                        <label for="spotLights">Точечные светильники, шт</label>
+                        <input id="spotLights" type="number" name="spotLights" min="0" max="50" step="1" value="0"
+                            inputmode="numeric">
+                        <small>≈ 450 ₽ за светильник</small>
+                    </div>
+                    <div class="calc-field-1">
+                        <label for="pipes">Обход труб, шт</label>
+                        <input type="number" id="pipes" name="pipes" min="0" max="20" step="1" value="0"
+                            inputmode="numeric">
+                        <small>≈ 250 ₽ за трубу</small>
+                    </div>
+
+                    <div class="calc-field-1">
+                        <label for="extraAngles">Доп. углы, шт</label>
+                        <input type="number" id="extraAngles" name="extraAngles" min="0" max="20" step="1" value="0"
+                            inputmode="numeric">
+                        <small>сверх четырёх стандартных, ≈ 150 ₽/шт</small>
+                    </div>
+
+                    <div class="calc-checks">
+                        <label>
+                            <input type="checkbox" id="chandelier" name="chandelier">
+                            <span>Закладная под люстру</span>
+                            <small>единоразово ≈ 750 ₽</small>
+                        </label>
+                    </div>
+
+                    <div class="calc-checks">
+                        <label>
+                            <input type="checkbox" id="decorInsert" name="decorInsert">
+                            <span>Декоративная вставка</span>
+                            <small>по периметру ≈ 75 ₽/м</small>
+                        </label>
+                    </div>
+
+                    <div class="calc-checks">
+                        <label>
+                            <input type="checkbox" id="highCeiling" name="highCeiling">
+                            <span>Высота свыше 3,5 м</span>
+                            <small>+15% к стоимости монтажа</small>
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="calc-action">
+                <button type="reset">
+                    Сбросить
+                </button>
+            </div>
+            <fieldset>
+                <legend>Ориентировочная стоимость</legend>
+                <div class="calcResult" role="status">
+                    <div class="result-area">
+                        <span>Площадь помещения</span>
+                        <strong>2 500 м²</strong>
+                    </div>
+                    <div class="result-row">
+                        <span>Полотно с монтажом</span>
+                        <strong>3&nbsp;375&nbsp;000 ₽</strong>
+                    </div>
+                    <div class="result-row result-sub">
+                        <span>
+                            Тканевые — на основе полиэстера · 2 500 м² · 1 уровень
+                        </span>
+                    </div>
+                    <div class="result-extras"></div>
+                    <hr class="result-hr">
+                    <div class="result-total">
+                        <span>Итого под ключ</span>
+                        <strong>≈ 3&nbsp;375&nbsp;000 ₽</strong>
+                    </div>
+                    <p class="result-note">
+                        Расчёт ориентировочный. Точную смету составит замерщик после бесплатного выезда на объект.
+                    </p>
+                </div>
+            </fieldset>
+        </form>
+    </section>
+    <script src="calc.js"></script>
+</body>
+
+</html>

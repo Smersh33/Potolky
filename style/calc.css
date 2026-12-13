@@ -1,0 +1,283 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    background-color: rgb(26, 22, 22);
+    box-sizing: border-box;
+}
+
+.calculator {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 720px;
+    height: auto;
+    border: 1px solid white;
+    margin: 0 auto;
+    margin-top: 25px;
+    padding: 20px;
+    background-color: rgb(80, 68, 68);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+        'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.h2 {
+    text-align: center;
+    color: azure;
+    font-size: 1.2rem;
+}
+
+.calc-intro {
+    text-align: left;
+    padding-top: 15px;
+    font-size: 0.9rem;
+    color: rgba(240, 255, 255, 0.601);
+}
+
+legend {
+    color: azure;
+    padding: 10px;
+}
+
+fieldset {
+    border: none;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    border: none;
+}
+
+label[for='roomLength'],
+label[for='roomWidth'] {
+    color: azure;
+    padding-bottom: 0.9rem;
+}
+
+.calc-field input {
+    padding: 15px;
+    border: 1px solid #d8dce3;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+#roomLength,
+#roomWidth {
+    width: 20rem;
+    height: 2.5rem;
+}
+
+.calc-field {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.calc-field>small {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    color: rgba(240, 255, 255, 0.824);
+}
+
+label[for="canvasType"] {
+    color: rgba(240, 255, 255, 0.57);
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.calc-field select {
+    padding: 15px 40px 12px 16px;
+    /* отступы внутри поля */
+    border: 1px solid #d8dce3;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.calc-levels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 12px;
+}
+
+.calc-levels label {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid #be7003;
+    border-radius: 10px;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.calc-levels input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.calc-levels input:checked+span {
+    color: #f57717;
+}
+
+.calc-levels label:has(input:checked) {
+    border-color: #2e8b57;
+    background: #f2faf6;
+}
+
+.calc-levels span {
+    font-weight: 600;
+}
+
+.calc-levels small {
+    color: #060606;
+}
+
+.calc-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.calc-field-1 {
+    display: flex;
+    flex-direction: column;
+}
+
+.calc-field-1 input {
+    width: 14rem;
+    height: 3rem;
+}
+
+.calc-field-1 label {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    min-height: 44px;
+    font-size: 0.9rem;
+    color: azure;
+}
+
+.calc-field-1 input {
+    padding: 15px;
+    border: 1px solid #d8dce3;
+    border-radius: 8px;
+    font-size: 1.3rem;
+}
+
+.calc-field-1 small {
+    padding-top: 10px;
+    color: #060606;
+}
+
+.calc-checks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 12px;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.calc-checks label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border: 1px solid #d8dce3;
+    border-radius: 10px;
+    cursor: pointer;
+    min-width: 0;
+    align-self: start;
+}
+
+.calc-checks input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.calc-checks span {
+    font-weight: 600;
+}
+
+.calc-checks small {
+    padding-top: 10px;
+    color: #7a8290;
+}
+
+.calc-checks label:has(input:checked) {
+    border-color: #2e8b57;
+    background: #f2faf6;
+}
+
+.calc-action {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.calc-action button {
+    width: 100%;
+    margin: 5px;
+    padding: 15px 20px;
+    background-color: rgb(228, 98, 55);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 25px;
+    border-radius: 10px;
+}
+
+.calcResult {
+    background-color: #f57717;
+    border-radius: 10px;
+    padding: 15px 15px;
+}
+
+.result-area {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 15px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 5px
+}
+
+.result-sub {
+    font-size: 0.8rem;
+    color: rgb(50, 22, 17);
+    font-weight: 700;
+    padding: 15px 15px;
+}
+
+.result-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+}
+
+.result-total span {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.result-note {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgb(50, 22, 17);
+    padding-top: 15px;
+}

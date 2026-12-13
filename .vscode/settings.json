@@ -1,0 +1,17 @@
+{
+  "editor.formatOnSave": true,
+  "editor.cursorHeight": 25,
+  "editor.cursorSmoothCaretAnimation": "explicit",
+  "editor.cursorWidth": 2,
+  "editor.formatOnPaste": true,
+  "editor.formatOnType": false,
+  "html.autoCreateQuotes": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "vscode.css-language-features"
+  }
+  
+}
